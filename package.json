@@ -1,0 +1,17 @@
+{
+  "$schema": "https://www.schemastore.org/package.json",
+  "name": "@villesoftware/villeui-laravel-starter-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ville UI v1.0.0 (Guadalupe) Laravel 13 + Inertia Starter Kit — Iteration 1 (Parts-Based compile.json, Single Bundled CSS, No SSR)",
+  "scripts": {
+    "dev": "node tools/build-vuiapp-parts.js",
+    "watch": "node tools/watch-vuiapp.js",
+    "build": "node tools/build-vuiapp-parts.js && node tools/build-vuiapp-parts.js --build",
+    "test:parts": "node tools/test-vuiapp-parts.js"
+  },
+  "dependencies": {
+    "@inertiajs/core": "^3.9.1",
+    "@villeui/core": "1.0.0"
+  }
+}

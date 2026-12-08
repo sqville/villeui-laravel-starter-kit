@@ -1,0 +1,107 @@
+{
+  "$schema": "https://qooxdoo.org/schema/compile-1-0-0.json",
+  "targets": [
+    {
+      "type": "source",
+      "outputPath": "../../public/compiled/source",
+      "bundle": {
+        "include": "ville.*"
+      }
+    },
+    {
+      "type": "build",
+      "outputPath": "../../public/compiled/build"
+    }
+  ],
+  "defaultTarget": "source",
+  "locales": ["en"],
+  "environment": {
+    "qx.nativeScrollBars": true,
+    "qx.dyntheme": false,
+    "qx.dynlocale": false,
+    "qx.Promise.useNativePromise": true,
+    "ville.cssLayout": true,
+    "ville.cssEngine": "ville",
+    "ville.appType": "web",
+    "ville.ssg": false,
+    "ville.kernel.qxAliases": true
+  },
+  "babel": {
+    "options": {
+      "targets": "last 2 Chrome versions, last 2 Firefox versions, last 2 Safari versions, last 2 Edge versions"
+    }
+  },
+  "applications": [
+    {
+      "class": "vuiapp.Application",
+      "theme": "ville.theme.ville.Theme",
+      "name": "vuiapp",
+      "bootPath": "source/boot",
+      "include": ["vuiapp.pages.*"],
+      "environment": {
+        "inertia.rootView": "app",
+        "vuiapp.pages.app": [
+          ["Dashboard", "/dashboard"]
+        ],
+        "vuiapp.pages.settings": [
+          ["settings.Profile", "/settings/profile"],
+          ["settings.Password", "/settings/password"],
+          ["settings.TwoFactor", "/settings/two-factor"],
+          ["settings.Appearance", "/settings/appearance"]
+        ]
+      },
+      "parts": {
+        "boot": {
+          "include": [
+            "vuiapp.Application",
+            "vuiapp.Routing",
+            "vuiapp.pages.MPage",
+            "vuiapp.components.LogoAnchor"
+          ]
+        },
+        "Welcome": {
+          "include": [
+            "vuiapp.pages.Welcome"
+          ]
+        },
+        "Dashboard": {
+          "include": [
+            "vuiapp.pages.Dashboard"
+          ]
+        },
+        "app.AppShell": {
+          "include": [
+            "vuiapp.pages.app.AppShell"
+          ]
+        },
+        "auth.Login": {
+          "include": [
+            "vuiapp.pages.auth.Login",
+            "vuiapp.components.form.renderer.LoginForm"
+          ]
+        },
+        "auth.Register": {
+          "include": [
+            "vuiapp.pages.auth.Register"
+          ]
+        },
+        "auth.ForgotPassword": {
+          "include": [
+            "vuiapp.pages.auth.ForgotPassword"
+          ]
+        },
+        "auth.ConfirmPassword": {
+          "include": [
+            "vuiapp.pages.auth.ConfirmPassword"
+          ]
+        },
+        "app.SettingsView": {
+          "include": [
+            "vuiapp.pages.app.SettingsView",
+            "vuiapp.pages.settings.*"
+          ]
+        }
+      }
+    }
+  ]
+}
